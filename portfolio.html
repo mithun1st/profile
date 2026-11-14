@@ -698,6 +698,7 @@
 
     .contact-cta-inner {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 30px;
@@ -736,6 +737,42 @@
       display: grid;
       gap: 12px;
       min-width: min(100%, 290px);
+    }
+
+    .contact-cta-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    .contact-cta-links a {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .03);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .contact-cta-links a:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      transform: translateY(-2px);
+    }
+
+    .contact-cta-links strong {
+      color: var(--text);
+      font-size: .75rem;
+    }
+
+    .contact-cta-links span {
+      color: var(--muted);
+      font-size: .82rem;
+      overflow-wrap: anywhere;
     }
 
     /* Footer */
@@ -1126,6 +1163,10 @@
         flex-direction: column;
       }
 
+      .contact-cta-links {
+        grid-template-columns: 1fr;
+      }
+
       .achievement-item {
         align-items: flex-start;
         gap: 12px;
@@ -1506,6 +1547,30 @@
                       </a>
                     ` : ""}
                   </div>
+
+                  <div class="contact-cta-links">
+                    ${p.github ? `
+                      <a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">
+                        <strong>GitHub</strong>
+                        <span>${esc(p.github)}</span>
+                      </a>
+                    ` : ""}
+
+                    ${p.linkedin ? `
+                      <a href="${esc(p.linkedin)}" target="_blank" rel="noopener noreferrer">
+                        <strong>LinkedIn</strong>
+                        <span>${esc(p.linkedin)}</span>
+                      </a>
+                    ` : ""}
+
+
+                    <a href="https://leetcode.com/u/mithun1st/" target="_blank" rel="noopener noreferrer">
+                      <strong>LeetCode</strong>
+                      <span>https://leetcode.com/u/mithun1st/</span>
+                    </a>
+
+                  </div>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1516,21 +1581,21 @@
               <span>
                 © ${new Date().getFullYear()} ${esc(p.full_name || "Portfolio")}.
                 Built with care.
-              </span>
-
+              </span>              
+<!--
               <div class="socials">
                 ${p.github ? `
                   <a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ↗</a>
                 ` : ""}
-
                 ${p.linkedin ? `
                   <a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
                 ` : ""}
-<!--
                 ${p.email ? `
                   <a href="mailto:${esc(p.email)}">Email ↗</a>
                 ` : ""}
 -->
+                <span>${esc(p.location)}</span>
+
               </div>
             </div>
           </footer>

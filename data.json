@@ -52,7 +52,7 @@
             "url": "https://github.com/mithun1st/ptimer",
             "description": "A command-line interface (CLI) pomodoro timer application built in Go that helps you boost productivity with customizable focus sessions.\nInstall ptimer:\n$ brew install mithun1st/mh/ptimer\n1. Three Pomodoro Modes\n2. Notification Support\n3. View Log\n4. Quick Timer With Flag\nStay focused, stay productive.",
             "images": [
-                "assets/pomodoro/0.png",
+                "assets/pomodoro/0.jpeg",
                 "assets/pomodoro/1.png",
                 "assets/pomodoro/2.png",
                 "assets/pomodoro/3.png",
