@@ -775,6 +775,76 @@
       overflow-wrap: anywhere;
     }
 
+    .contact-form-card {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 100%;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .contact-form-card h3 {
+      margin: 0 0 5px;
+      font: 700 1.2rem Manrope, sans-serif;
+    }
+
+    .contact-form-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contact-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-form-field {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .contact-form-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .contact-form-field label {
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .contact-form-field input,
+    .contact-form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .contact-form-field input:focus,
+    .contact-form-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .contact-form-field textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-form-submit {
+      margin-top: 18px;
+    }
+
     /* Footer */
     .footer {
       border-top: 1px solid var(--line);
@@ -1164,6 +1234,10 @@
       }
 
       .contact-cta-links {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1563,14 +1637,44 @@
                       </a>
                     ` : ""}
 
-
                     <a href="https://leetcode.com/u/mithun1st/" target="_blank" rel="noopener noreferrer">
                       <strong>LeetCode</strong>
                       <span>https://leetcode.com/u/mithun1st/</span>
                     </a>
+                  </div>
 
-                  </div>
-                  </div>
+                  ${p.email ? `
+                    <form class="contact-form-card" id="contactForm">
+                      <h3>Send me a message</h3>
+                      <p>Tell me about your project—I’ll open a pre-addressed email for you.</p>
+
+                      <div class="contact-form-grid">
+                        <div class="contact-form-field">
+                          <label for="contactName">Your name <span aria-hidden="true">*</span></label>
+                          <input id="contactName" name="name" type="text" autocomplete="name" required>
+                        </div>
+
+                        <div class="contact-form-field">
+                          <label for="contactEmail">Your email (optional)</label>
+                          <input id="contactEmail" name="email" type="email" autocomplete="email">
+                        </div>
+
+                        <div class="contact-form-field full-width">
+                          <label for="contactSubject">Subject <span aria-hidden="true">*</span></label>
+                          <input id="contactSubject" name="subject" type="text" required>
+                        </div>
+
+                        <div class="contact-form-field full-width">
+                          <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+                          <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                        </div>
+                      </div>
+
+                      <button class="btn btn-primary contact-form-submit" type="submit">
+                        Compose Email
+                      </button>
+                    </form>
+                  ` : ""}
                 </div>
               </div>
             </section>
@@ -1618,6 +1722,46 @@
             $('#navLinks').classList.remove('show');
           });
         });
+
+        const contactForm = $('#contactForm');
+
+        if (contactForm) {
+          contactForm.addEventListener('input', () => {
+            contactForm.querySelectorAll('[required]').forEach(field => {
+              field.setCustomValidity('');
+            });
+          });
+
+          contactForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const formData = new FormData(contactForm);
+            const name = String(formData.get('name') || '').trim();
+            const senderEmail = String(formData.get('email') || '').trim();
+            const subject = String(formData.get('subject') || '').trim();
+            const message = String(formData.get('message') || '').trim();
+
+            [
+              [$('#contactName'), name],
+              [$('#contactSubject'), subject],
+              [$('#contactMessage'), message]
+            ].forEach(([field, value]) => {
+              field.setCustomValidity(value ? '' : 'Please fill out this field.');
+            });
+
+            if (!contactForm.reportValidity()) return;
+
+            const body = [
+              `Name: ${name}`,
+              ...(senderEmail ? [`Email: ${senderEmail}`] : []),
+              '',
+              message
+            ].join('\n');
+            const mailto = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailto;
+          });
+        }
 
         // Reveal animation
         const revealTargets = document.querySelectorAll(
