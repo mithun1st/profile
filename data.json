@@ -167,31 +167,52 @@
         }
     ],
     "skills": {
-        "technical_skills": [
-            "Problem Solving",
-            "Hardware Programming",
-            "Debugging",
-            "DSA",
-            "RDBMS"
-        ],
         "programming_languages": [
             "Java",
             "Dart",
             "Go",
             "JS",
-            "C++"
+            "C++",
+            "SQL"
         ],
         "frameworks": [
             "Flutter",
             "Golang",
             "Nodejs",
-            "Arduino"
+            "Arduino",
+            "Java Swing"
+        ],
+        "atchitecture_and_system_design": [
+            "SOLID Principles",
+            "Clean Architecture",
+            "Domain Layer",
+            "MVC"
+        ],
+        "state_management": [
+            "Riverpod",
+            "BLoc"
+        ],
+        "API_networking": [
+            "RESTful APIs",
+            "API Integration",
+            "SignalR",
+            "WebSocket",
+            "Interceptor"
         ],
         "databases": [
             "Oracle",
             "Firebase",
             "PostgreSQL",
-            "SQL"
+            "SQL Lite"
+        ],
+        "technical_skills": [
+            "Problem Solving",
+            "Debugging",
+            "Hardware Programming",
+            "RDBMS",
+            "Unit Testing",
+            "Data Structures and Algorithms",
+            "Cloudflare"
         ],
         "DSA": [
             "Array",
@@ -203,11 +224,21 @@
             "Linked List",
             "Tree"
         ],
-        "tools_and_environments": [
-            "VsCode",
+        "tools_&_environments": [
+            "Git",
+            "Visual Studio Code",
+            "Postman",
             "Android Studio",
+            "Gradle",
+            "SDK",
             "SQL Developer",
             "Fedora Linux"
+        ],
+        "AI_&_LLM": [
+            "GitHub Copilot",
+            "ChatGPT",
+            "Google Gemini",
+            "DeepSeek"
         ]
     },
     "education": [
