@@ -9,7 +9,7 @@
         "linkedin": "https://linkedin.com/in/mithun1st",
         "location": "Dhaka, Bangladesh"
     },
-    "about": "I'm a highly skilled and motivated Software Engineer with a Bachelor's degree in Computer Science and Engineering. My expertise spans both frontend and backend development, where I leverage my strong problem-solving skills to create efficient and innovative solutions. With a passion for technology and a commitment to staying current with industry trends, I bring a combination of technical proficiency and creative problem-solving to any software development project.",
+    "about": "Software Engineer with a Bachelor's degree in Computer Science and Engineering and 4+ years of professional experience spanning cross-platform application development, full-stack engineering and IoT solutions. Strong foundation in software engineering, system design, and problem-solving, with a focus on building efficient, scalable, and reliable solutions. Adept at leveraging modern technologies and innovative approaches to develop practical solutions that address real-world challenges.",
     "summary": "As a passionate Software Engineer, I thrive on turning ideas into innovative, practical, and reliable technology solutions. My expertise spans the entire software development spectrum- from frontend and backend engineering to mobile application development, IoT, and hardware programming. With experience in Flutter, Go, Node.js, SQL, Java, and embedded systems, I build solutions that connect software, hardware, and real-world business needs. Whether it's developing a cross-platform application, designing backend systems and APIs, integrating IoT devices, or building custom software from the ground up, I enjoy solving complex problems and bringing ideas to life. I believe great technology goes beyond writing code- it's about understanding challenges, creating meaningful solutions, and delivering real value.",
     "work_experience": [
         {
@@ -178,11 +178,11 @@
         "frameworks": [
             "Flutter",
             "Golang",
-            "Nodejs",
+            "Node.js",
             "Arduino",
             "Java Swing"
         ],
-        "atchitecture_and_system_design": [
+        "architecture_and_system_design": [
             "SOLID Principles",
             "Clean Architecture",
             "Domain Layer",
@@ -190,9 +190,9 @@
         ],
         "state_management": [
             "Riverpod",
-            "BLoc"
+            "BLoC"
         ],
-        "API_networking": [
+        "networking": [
             "RESTful APIs",
             "API Integration",
             "SignalR",
@@ -203,7 +203,7 @@
             "Oracle",
             "Firebase",
             "PostgreSQL",
-            "SQL Lite"
+            "SqLite"
         ],
         "technical_skills": [
             "Problem Solving",
@@ -267,7 +267,7 @@
     ],
     "achievements": [
         {
-            "name": "Leet Code (leetcode.com/mithun1st)",
+            "name": "LeetCode (leetcode.com/mithun1st)",
             "associated": "I chose to practice DSA, problem-solving and refine my skills",
             "result": "Solved 150+"
         },
