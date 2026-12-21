@@ -489,6 +489,49 @@
                 "'": "&#39;"
             }[char]));
 
+        function setFavicon(source) {
+            if (typeof source !== "string" || !source.trim()) return;
+
+            let favicon = document.querySelector('link[rel~="icon"]');
+            if (!favicon) {
+                favicon = document.createElement("link");
+                favicon.rel = "icon";
+                document.head.append(favicon);
+            }
+            favicon.href = source.trim();
+
+            const image = new Image();
+            image.onload = () => {
+                const size = 64;
+                const canvas = document.createElement("canvas");
+                canvas.width = size;
+                canvas.height = size;
+                const context = canvas.getContext("2d");
+
+                if (!context) {
+                    console.error("Could not create a canvas for the favicon.");
+                    return;
+                }
+
+                const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+                const width = image.naturalWidth * scale;
+                const height = image.naturalHeight * scale;
+
+                context.beginPath();
+                context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+                context.clip();
+                context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+
+                try {
+                    favicon.href = canvas.toDataURL("image/png");
+                } catch (error) {
+                    console.error("Could not create a circular favicon.", error);
+                }
+            };
+            image.onerror = () => console.error(`Could not load favicon image: ${source}`);
+            image.src = source.trim();
+        }
+
         // Validate URLs.
         // Supports relative asset paths and absolute URLs.
         const safeUrl = value => {
@@ -676,6 +719,8 @@
         function renderResume(data) {
 
             const person = data.personal_information || {};
+
+            setFavicon(person.photo);
 
             // Personal information.
             // Location stays at the end.

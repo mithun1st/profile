@@ -29,7 +29,7 @@
     ],
     "projects": [
         {
-            "name": "Churchfield- Qsmart (ERP)",
+            "name": "Churchfield - Qsmart (ERP)",
             "start": "2023-12-01",
             "end": null,
             "role": "Frontend",
@@ -86,7 +86,7 @@
             "end": "2024-03-01",
             "role": "Full Stack",
             "url": "https://play.google.com/store/apps/details?id=com.muslim_vision",
-            "description": "xplore the ultimate Islamic companion app – Muslim Vision. Designed with the Muslim vision in mind, our app is your essential tool for navigating Ramadan 2024 and beyond. Whether you're seeking to strengthen your connection with Allah, stay organized during Ramadan, or deepen your understanding of Islamic teachings, Muslim Vision is here to guide you every step of the way.\nRamadan Ready, Zakat Calculator, Quran & Audio Quran, Real-Time Qibla Finder, Salah/Prayer Alarm, Muslim Prayer Planner, Hadith & Duas, Tasbih Feature, Prayer Procedure.",
+            "description": "Explore the ultimate Islamic companion app – Muslim Vision. Designed with the Muslim vision in mind, our app is your essential tool for navigating Ramadan 2024 and beyond. Whether you're seeking to strengthen your connection with Allah, stay organized during Ramadan, or deepen your understanding of Islamic teachings, Muslim Vision is here to guide you every step of the way.\nRamadan Ready, Zakat Calculator, Quran & Audio Quran, Real-Time Qibla Finder, Salah/Prayer Alarm, Muslim Prayer Planner, Hadith & Duas, Tasbih Feature, Prayer Procedure.",
             "images": [
                 "assets/muslim_vision/1.jpeg",
                 "assets/muslim_vision/2.jpeg",
@@ -168,9 +168,9 @@
     ],
     "skills": {
         "programming_languages": [
-            "Java",
             "Dart",
             "Go",
+            "Java",
             "JS",
             "C++",
             "SQL"
@@ -214,6 +214,12 @@
             "Data Structures and Algorithms",
             "Cloudflare"
         ],
+        "app_publish": [
+            "Play Store",
+            "App Store",
+            "Homebrew",
+            "Sunmi Store"
+        ],
         "DSA": [
             "Array",
             "Hashing",
@@ -229,7 +235,6 @@
             "Visual Studio Code",
             "Postman",
             "Android Studio",
-            "Gradle",
             "SDK",
             "SQL Developer",
             "Fedora Linux"
@@ -275,6 +280,11 @@
             "name": "Programming Contest (Summer-2019)",
             "associated": "North Bengal International University",
             "result": "Runners UP"
+        },
+        {
+            "name": "IoT, Arduino & Microcontrollers",
+            "associated": "Department of EEE, North Bengal International University",
+            "result": "Workshop"
         },
         {
             "name": "Participate ACM ICPC (Spring-2018)",

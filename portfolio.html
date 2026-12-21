@@ -1324,6 +1324,49 @@
         ? `<a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
         : "";
 
+      function setFavicon(source) {
+        if (typeof source !== "string" || !source.trim()) return;
+
+        let favicon = $('link[rel~="icon"]');
+        if (!favicon) {
+          favicon = document.createElement('link');
+          favicon.rel = 'icon';
+          document.head.append(favicon);
+        }
+        favicon.href = source.trim();
+
+        const image = new Image();
+        image.onload = () => {
+          const size = 64;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const context = canvas.getContext("2d");
+
+          if (!context) {
+            console.error("Could not create a canvas for the favicon.");
+            return;
+          }
+
+          const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+          const width = image.naturalWidth * scale;
+          const height = image.naturalHeight * scale;
+
+          context.beginPath();
+          context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          context.clip();
+          context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+
+          try {
+            favicon.href = canvas.toDataURL("image/png");
+          } catch (error) {
+            console.error("Could not create a circular favicon.", error);
+          }
+        };
+        image.onerror = () => console.error(`Could not load favicon image: ${source}`);
+        image.src = source.trim();
+      }
+
       let gallery = [];
       let galleryIndex = 0;
 
@@ -1332,6 +1375,8 @@
         const projects = data.projects || [];
         const exp = data.work_experience || [];
         const skills = data.skills || {};
+
+        setFavicon(p.photo);
 
         const projectCards = projects.map((item, i) => {
           const images = (item.images || []).filter(Boolean);
