@@ -447,8 +447,8 @@
   <header>
     <nav class="wrap" aria-label="Main navigation">
       <span class="brand">Digital Card</span>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="resume.html">Resume</a>
+      <a href="portfolio.html" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      <a href="resume.html" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
   </header>
   <main class="wrap">
@@ -599,7 +599,7 @@
         const data = await response.json();
         profile = data.personal_information;
         setFavicon(profile.photo);
-        document.title = `Digital Card | ${profile.full_name}`;
+        document.title = `Card | ${profile.full_name}`;
         document.querySelector("#name").textContent = profile.full_name;
         document.querySelector("#title").textContent = profile.professional_title;
         document.querySelector("#location").textContent = profile.location;
@@ -620,7 +620,7 @@
         document.querySelector("#contacts").innerHTML = contacts
           .map(contact => {
             const social = contact.icon
-              ? ` class="social" aria-label="${escapeHtml(contact.label)}" title="${escapeHtml(contact.label)}"`
+              ? ` class="social" aria-label="${escapeHtml(contact.label)}" title="${escapeHtml(contact.label)}" target="_blank" rel="noopener noreferrer"`
               : "";
             return `<a href="${escapeHtml(contact.href)}"${social}>${contact.icon || escapeHtml(contact.text)}</a>`;
           })
