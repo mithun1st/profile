@@ -239,6 +239,48 @@
   </footer>
 
   <script>
+    function setFavicon(source) {
+      if (typeof source !== "string" || !source.trim()) return;
+
+      let favicon = document.querySelector('link[rel~="icon"]');
+      if (!favicon) {
+        favicon = document.createElement("link");
+        favicon.rel = "icon";
+        document.head.append(favicon);
+      }
+      favicon.href = source.trim();
+
+      const image = new Image();
+      image.onload = () => {
+        const size = 64;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+          console.error("Could not create a canvas for the favicon.");
+          return;
+        }
+
+        const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        context.beginPath();
+        context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        context.clip();
+        context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+
+        try {
+          favicon.href = canvas.toDataURL("image/png");
+        } catch (error) {
+          console.error("Could not create a circular favicon.", error);
+        }
+      };
+      image.onerror = () => console.error(`Could not load favicon image: ${source}`);
+      image.src = source.trim();
+    }
+
     async function loadProfile() {
       const status = document.querySelector("#status");
       try {
@@ -251,6 +293,7 @@
           throw new Error("Profile name, title, or photo is missing from data.json.");
         }
 
+        setFavicon(profile.photo);
         document.title = `${profile.full_name} | Software Engineer`;
         document.querySelector("#name").textContent = profile.full_name;
         document.querySelector("#role").textContent = profile.professional_title;

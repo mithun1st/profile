@@ -9,13 +9,13 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #eff4f1;
+      --bg: #f3f6fb;
       --surface: #fff;
-      --line: #d4e1da;
-      --text: #19352c;
-      --muted: #526a60;
-      --accent: #087f68;
-      --shadow: 0 24px 65px rgba(25, 53, 44, .1);
+      --line: #d8e1ed;
+      --text: #1c2b40;
+      --muted: #596b83;
+      --accent: #356cc0;
+      --shadow: 0 24px 65px rgba(31, 48, 78, .1);
     }
 
     * {
@@ -26,7 +26,7 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 82% 5%, rgba(197, 228, 212, .8), transparent 36%),
+        radial-gradient(ellipse at 82% 5%, rgba(202, 220, 246, .8), transparent 36%),
         var(--bg);
       color: var(--text);
       font: 16px/1.55 Inter, system-ui, sans-serif;
@@ -44,7 +44,7 @@
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
-      outline: 3px solid rgba(8, 127, 104, .35);
+      outline: 3px solid rgba(53, 108, 192, .35);
       outline-offset: 3px;
     }
 
@@ -93,9 +93,9 @@
       align-items: center;
       gap: 30px;
       padding: clamp(22px, 5vw, 44px);
-      border: 1px solid rgba(174, 199, 185, .8);
+      border: 1px solid rgba(177, 195, 224, .8);
       border-radius: 24px;
-      background: linear-gradient(135deg, #fff 10%, #f6faf7 62%, #eaf4ef);
+      background: linear-gradient(135deg, #fff 10%, #f7f9fd 62%, #edf3fb);
       box-shadow: var(--shadow);
     }
 
@@ -113,7 +113,7 @@
       border: 3px solid #fff;
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(25, 53, 44, .12);
+      box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(31, 48, 78, .12);
     }
 
     .name {
@@ -150,7 +150,7 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(255, 255, 255, .72);
-      color: #35564a;
+      color: #38516f;
       font-size: .82rem;
       transition: border-color .18s ease, background .18s ease, transform .18s ease;
     }
@@ -178,12 +178,12 @@
 
     .qr-panel {
       padding: 13px;
-      border: 1px solid #e5ece8;
+      border: 1px solid #e4eaf3;
       border-radius: 16px;
       background: #fff;
       color: #172033;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(25, 53, 44, .08);
+      box-shadow: 0 8px 24px rgba(31, 48, 78, .08);
     }
 
     .qr-panel img {
@@ -212,7 +212,7 @@
     input {
       width: 100%;
       padding: 12px 13px;
-      border: 1px solid #c9d8d0;
+      border: 1px solid #cbd8e9;
       border-radius: 10px;
       outline: none;
       background: #fff;
@@ -223,7 +223,7 @@
 
     input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(8, 127, 104, .12);
+      box-shadow: 0 0 0 3px rgba(53, 108, 192, .12);
     }
 
     .actions {
@@ -237,7 +237,7 @@
     button {
       min-height: 42px;
       padding: 9px 14px;
-      border: 1px solid #c9d8d0;
+      border: 1px solid #cbd8e9;
       border-radius: 10px;
       background: #fff;
       color: var(--text);
@@ -250,7 +250,7 @@
 
     button:hover {
       transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(25, 53, 44, .1);
+      box-shadow: 0 5px 14px rgba(31, 48, 78, .1);
     }
 
     .primary {
@@ -260,7 +260,7 @@
     }
 
     .primary:hover {
-      background: #066c59;
+      background: #2b58a0;
     }
 
     .note {
@@ -369,7 +369,7 @@
         padding: .15in;
         border: 0;
         border-radius: 0;
-        background: linear-gradient(135deg, #fff 10%, #f6faf7 62%, #eaf4ef);
+        background: linear-gradient(135deg, #fff 10%, #f7f9fd 62%, #edf3fb);
         box-shadow: none;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -410,7 +410,7 @@
         padding: .025in .05in;
         border: .5pt solid var(--line);
         background: rgba(255, 255, 255, .72);
-        color: #35564a;
+        color: #38516f;
         font-size: 5.8pt;
       }
 
@@ -434,7 +434,7 @@
         aspect-ratio: 1;
         place-items: center;
         padding: .055in;
-        border: .75pt solid #d4e1da;
+        border: .75pt solid #d8e1ed;
         border-radius: .08in;
         box-shadow: none;
       }
@@ -478,6 +478,48 @@
     const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[char]));
+
+    function setFavicon(source) {
+      if (typeof source !== "string" || !source.trim()) return;
+
+      let favicon = document.querySelector('link[rel~="icon"]');
+      if (!favicon) {
+        favicon = document.createElement("link");
+        favicon.rel = "icon";
+        document.head.append(favicon);
+      }
+      favicon.href = source.trim();
+
+      const image = new Image();
+      image.onload = () => {
+        const size = 64;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+          console.error("Could not create a canvas for the favicon.");
+          return;
+        }
+
+        const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        context.beginPath();
+        context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        context.clip();
+        context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+
+        try {
+          favicon.href = canvas.toDataURL("image/png");
+        } catch (error) {
+          console.error("Could not create a circular favicon.", error);
+        }
+      };
+      image.onerror = () => console.error(`Could not load favicon image: ${source}`);
+      image.src = source.trim();
+    }
 
     let profile;
     const savedSocialIcons = new Map();
@@ -556,7 +598,8 @@
 
         const data = await response.json();
         profile = data.personal_information;
-        document.title = `Paper Visiting Card | ${profile.full_name}`;
+        setFavicon(profile.photo);
+        document.title = `Digital Card | ${profile.full_name}`;
         document.querySelector("#name").textContent = profile.full_name;
         document.querySelector("#title").textContent = profile.professional_title;
         document.querySelector("#location").textContent = profile.location;
