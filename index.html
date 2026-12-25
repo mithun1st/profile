@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Explore the portfolio, resume, and digital visiting card of Mahadi Hassan Mithun.">
+  <title>Mahadi Hassan Mithun | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f9f8;
+      --surface: #fff;
+      --surface-raised: #edf3f0;
+      --line: #dfe7e3;
+      --text: #1d2b25;
+      --muted: #66756e;
+      --accent: #087f68;
+      --blue: #315b9a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 Inter, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-height: 56px;
+    }
+
+    .brand { margin-right: auto; font-weight: 750; letter-spacing: -.03em; }
+    .nav-link { color: var(--muted); font-size: .9rem; }
+    .nav-link:hover { color: var(--accent); }
+
+    main { padding: 42px 0 52px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(220px, .7fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 12px 0;
+      font-size: clamp(2.3rem, 5.5vw, 4rem);
+      letter-spacing: -.045em;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 600;
+    }
+
+    .about {
+      max-width: 640px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .arrow { color: var(--accent); }
+
+    .portrait-frame {
+      position: relative;
+      width: min(100%, 250px);
+      aspect-ratio: 4 / 5;
+      justify-self: center;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-raised);
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 8px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--surface-raised);
+      color: var(--accent);
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .portrait-fallback[hidden] { display: none; }
+    .section { margin-top: 52px; }
+    .section-heading { max-width: 560px; margin-bottom: 16px; }
+    .section-heading h2 { margin: 6px 0 4px; font-size: clamp(1.5rem, 3.5vw, 2rem); letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .pages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .page-card {
+      position: relative;
+      min-height: 150px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .page-card:hover {
+      border-color: var(--accent);
+      background: #fcfefd;
+    }
+
+    .page-number { color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
+    .page-card h3 { margin: 15px 0 5px; font-size: 1.1rem; }
+    .page-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .page-card .arrow { position: absolute; right: 18px; bottom: 15px; }
+
+    .status { min-height: 1.4em; margin-top: 12px; color: #a52c2c; font-size: .85rem; }
+    footer { border-top: 1px solid var(--line); padding: 15px 0; color: var(--muted); font-size: .85rem; }
+    .footer-content { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      nav { gap: 15px; }
+      .hero { grid-template-columns: 1fr; }
+      .portrait-frame { grid-row: 1; width: min(240px, 72%); }
+      .pages { grid-template-columns: 1fr; }
+      .page-card { min-height: 150px; }
+      .section { margin-top: 44px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: min(100% - 28px, 1100px); }
+      nav { min-height: 54px; gap: 12px; }
+      .nav-link { font-size: .82rem; }
+      main { padding-top: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <span class="brand">Profile</span>
+      <a class="nav-link" href="portfolio.html">Portfolio</a>
+      <a class="nav-link" href="resume.html">Resume</a>
+      <a class="nav-link" href="card.html">Card</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <span class="eyebrow">Software engineer · Dhaka, Bangladesh</span>
+        <h1 id="name">Loading profile…</h1>
+        <p class="role" id="role"></p>
+        <p class="about" id="about"></p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="portrait-frame">
+        <img class="portrait" id="photo" alt="" hidden>
+        <div class="portrait-fallback" id="fallback" aria-hidden="true">MH</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pages-title">
+      <div class="section-heading">
+        <h2 id="pages-title">Choose a page</h2>
+        <p>Browse selected work, review experience, or save my contact details.</p>
+      </div>
+      <div class="pages">
+        <a class="page-card" href="portfolio.html">
+          <span class="page-number">01 / WORK</span>
+          <h3>Portfolio</h3>
+          <p>Projects, skills, and the software I build.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="page-card" href="resume.html">
+          <span class="page-number">02 / EXPERIENCE</span>
+          <h3>Resume</h3>
+          <p>Professional experience, education, and achievements.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="page-card" href="card.html">
+          <span class="page-number">03 / CONTACT</span>
+          <h3>Digital card</h3>
+          <p>Quick contact links, portfolio QR code, and vCard download.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span id="footer-name">Mahadi Hassan Mithun</span>
+      <span>Built with HTML, CSS, and data from data.json.</span>
+    </div>
+  </footer>
+
+  <script>
+    async function loadProfile() {
+      const status = document.querySelector("#status");
+      try {
+        const response = await fetch("data.json");
+        if (!response.ok) throw new Error(`Could not load data.json (${response.status}).`);
+
+        const data = await response.json();
+        const profile = data.personal_information;
+        if (!profile?.full_name || !profile?.professional_title || !profile?.photo) {
+          throw new Error("Profile name, title, or photo is missing from data.json.");
+        }
+
+        document.title = `${profile.full_name} | Software Engineer`;
+        document.querySelector("#name").textContent = profile.full_name;
+        document.querySelector("#role").textContent = profile.professional_title;
+        document.querySelector("#about").textContent = data.about;
+        document.querySelector("#footer-name").textContent = profile.full_name;
+
+        const photo = document.querySelector("#photo");
+        const fallback = document.querySelector("#fallback");
+        photo.addEventListener("load", () => {
+          photo.hidden = false;
+          fallback.hidden = true;
+        }, { once: true });
+        photo.addEventListener("error", () => {
+          status.textContent = "Profile photo could not be loaded.";
+        }, { once: true });
+        photo.src = profile.photo;
+        photo.alt = `Portrait of ${profile.full_name}`;
+      } catch (error) {
+        status.textContent = `${error.message} Run a local HTTP server to view this page.`;
+      }
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>
