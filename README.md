@@ -1,25 +1,18 @@
-# Portfolio And Resume
+# Digital Business Card, Portfolio, and Resume
 
-A static website with a landing page, portfolio, resume, and digital visiting card, built with HTML, CSS, and JavaScript. Profile content is loaded from `data.json`; no build step or package installation is required.
+A static website with a digital business card homepage, portfolio, and resume, built with HTML, CSS, and JavaScript. Profile content is loaded from `data.json`; no build step or package installation is required.
 
 ## Live pages
 
 Assuming GitHub Pages is enabled for this repository, the expected URLs are:
 
-- Home: [https://mithun1st.github.io/profile/](https://mithun1st.github.io/profile/)
+- Digital Business Card: [https://mithun1st.github.io/profile/](https://mithun1st.github.io/profile/)
 - Portfolio: [https://mithun1st.github.io/profile/portfolio](https://mithun1st.github.io/profile/portfolio)
 - Resume: [https://mithun1st.github.io/profile/resume](https://mithun1st.github.io/profile/resume)
-- Digital visiting card: [https://mithun1st.github.io/profile/card.html](https://mithun1st.github.io/profile/card.html)
 
 ## Run locally
 
-From the project directory, start a local web server:
-
-```sh
-python3 -m http.server 8000
-```
-
-Open [http://localhost:8000/](http://localhost:8000/), [http://localhost:8000/portfolio.html](http://localhost:8000/portfolio.html), [http://localhost:8000/resume.html](http://localhost:8000/resume.html), or [http://localhost:8000/card.html](http://localhost:8000/card.html). Pages must be served over HTTP so they can fetch `data.json`.
+Start a local server with `python3 -m http.server 8000`, then open [http://localhost:8000/](http://localhost:8000/), [http://localhost:8000/portfolio.html](http://localhost:8000/portfolio.html), or [http://localhost:8000/resume.html](http://localhost:8000/resume.html). Pages must be served over HTTP so they can fetch `data.json`.
 
 ## Update content
 
@@ -34,9 +27,8 @@ Edit `data.json` to update content:
 
 ## Files
 
-- `index.html` — landing page linking to the portfolio, resume, and digital card
-- `data.json` — portfolio content
+- `index.html` — digital business card homepage
+- `data.json` — profile and portfolio content
 - `portfolio.html` — portfolio page, styles, and rendering logic
 - `resume.html` — separate resume page
-- `card.html` — printable visiting card with a portfolio QR code and vCard download
 - `assets/` — profile photo and project images
